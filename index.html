@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7651b5">
+  <title>E-Portfolio | ศุภมาศ กองทอง</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    :root{--purple:#7651b5;--deep:#4e347e;--lav:#eee7fb;--pink:#f5e9fa;--ink:#302744;--muted:#766d83;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:'Prompt',sans-serif;color:var(--ink);background:linear-gradient(135deg,#fbf9ff,#f2ecfc 55%,#fff8fd);line-height:1.7}
+    a{text-decoration:none;color:inherit}
+    .nav{position:sticky;top:0;z-index:10;background:#ffffffdf;backdrop-filter:blur(14px);border-bottom:1px solid #e9e0f5}
+    .nav-inner{max-width:1120px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:700;color:var(--deep);font-size:1.2rem}.brand span{color:#b58ad9}
+    .links{display:flex;gap:24px;align-items:center}.links a{font-size:.92rem;color:#625675;transition:.2s}.links a:hover{color:var(--purple)}
+    .menu{display:none;background:none;border:0;color:var(--deep);font-size:1.6rem;cursor:pointer}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:70px 0}
+    .eyebrow{display:inline-block;background:var(--lav);color:var(--deep);padding:7px 15px;border-radius:30px;font-size:.85rem;margin-bottom:18px}
+    h1{font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.2;color:var(--deep);margin-bottom:14px}
+    h1 span{color:#9b72cb}
+    .hero p{color:var(--muted);font-size:1.06rem;max-width:560px}
+    .hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;padding:11px 23px;border-radius:30px;font-weight:500;border:1px solid var(--purple);transition:.2s}
+    .primary{background:linear-gradient(120deg,#7651b5,#a47bd1);color:white;box-shadow:0 8px 22px #7651b533}
+    .secondary{color:var(--deep);background:white}.btn:hover{transform:translateY(-3px)}
+    .hero-art{min-height:380px;display:grid;place-items:center;position:relative}
+    .orb{width:min(340px,75vw);aspect-ratio:1;border-radius:48% 52% 58% 42%;background:linear-gradient(145deg,#e5d8fa,#f8eafa);display:grid;place-items:center;box-shadow:inset 0 0 45px #fff,0 25px 60px #7251a322;transform:rotate(-7deg)}
+    .profile-placeholder{width:72%;height:72%;border-radius:50%;background:linear-gradient(145deg,#fff,#e9dcf8);border:8px solid #ffffffb8;display:grid;place-items:center;color:#8e6aba;text-align:center;transform:rotate(7deg);font-size:4rem}
+    .profile-placeholder small{display:block;font-size:.9rem}
+    .float{position:absolute;background:#fff;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px #49336b18;color:var(--deep);font-size:.9rem}
+    .float.one{top:12%;right:0}.float.two{bottom:12%;left:0}
+    section{padding:75px 0}.section-title{text-align:center;margin-bottom:38px}
+    .section-title .tag{color:#9a75c6;font-size:.86rem;font-weight:600;letter-spacing:1px}
+    h2{font-size:2rem;color:var(--deep);margin:4px 0 8px}
+    .section-title p{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .panel,.card{background:#ffffffd9;border:1px solid #eee6f7;border-radius:22px;padding:27px;box-shadow:0 12px 35px #60458a0c}
+    .panel h3,.card h3{color:var(--deep);margin-bottom:12px}
+    .info-list{list-style:none;display:grid;gap:10px}.info-list li{padding:10px 13px;background:#f8f4fd;border-radius:12px}
+    .info-list b{color:#7451a9}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 16px 35px #60458a18}
+    .icon{width:52px;height:52px;border-radius:16px;background:var(--lav);display:grid;place-items:center;font-size:1.5rem;margin-bottom:15px}
+    .card p,.panel p{color:var(--muted);font-size:.95rem}
+    .pill{display:inline-block;margin-top:14px;background:#f3ebfb;color:#7856a8;border-radius:20px;padding:4px 11px;font-size:.78rem}
+    .activity{display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:start;margin-bottom:17px}
+    .activity .icon{margin:0}
+    .contact{text-align:center;background:linear-gradient(120deg,#65469e,#9470c4);color:white;border-radius:28px;padding:45px 25px}
+    .contact h2{color:white}.contact p{color:#f1eafd;margin:8px auto 20px}
+    .contact .btn{background:white;color:var(--deep);border-color:white}
+    footer{text-align:center;padding:25px;color:#82768f;font-size:.85rem}
+    @media(max-width:760px){
+      .menu{display:block}.links{display:none;position:absolute;top:60px;left:0;right:0;background:white;padding:18px 25px;flex-direction:column;gap:14px;border-bottom:1px solid #eee}
+      .links.show{display:flex}.hero{grid-template-columns:1fr;text-align:center;padding:55px 0 35px;gap:10px}.hero p{margin:auto}.hero-buttons{justify-content:center}.hero-art{min-height:300px}
+      .about-grid,.cards{grid-template-columns:1fr}.container{width:min(100% - 30px,560px)}section{padding:55px 0}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home">My<span>Portfolio.</span></a>
+      <button class="menu" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+      <div class="links" id="navLinks">
+        <a href="#home">หน้าแรก</a><a href="#about">เกี่ยวกับฉัน</a><a href="#works">ผลงาน</a><a href="#activities">กิจกรรม</a><a href="#contact">ติดต่อ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <span class="eyebrow">ยินดีต้อนรับสู่ E-Portfolio ของฉัน ✨</span>
+        <h1>สวัสดีค่ะ<br>ฉันชื่อ <span>ศุภมาศ</span></h1>
+        <p>น.ส.ศุภมาศ กองทอง<br>คณะเภสัชศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
+        <p style="margin-top:12px">พื้นที่รวบรวมประวัติส่วนตัว ผลงาน และกิจกรรมต่าง ๆ เพื่อบันทึกการเรียนรู้และพัฒนาตนเอง</p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="#about">รู้จักฉันเพิ่มเติม</a>
+          <a class="btn secondary" href="#works">ดูผลงานของฉัน</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="orb"><div class="profile-placeholder">💜<small>ใส่รูปโปรไฟล์ของคุณ</small></div></div>
+        <div class="float one">🌷 Learning & Growing</div>
+        <div class="float two">✦ My E-Portfolio</div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title"><span class="tag">ABOUT ME</span><h2>เกี่ยวกับฉัน</h2><p>ข้อมูลเบื้องต้นและสิ่งที่สนใจ</p></div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>ประวัติส่วนตัว</h3>
+            <ul class="info-list">
+              <li><b>ชื่อ-นามสกุล:</b> น.ส.ศุภมาศ กองทอง</li>
+              <li><b>คณะ:</b> เภสัชศาสตร์</li>
+              <li><b>มหาวิทยาลัย:</b> มหาวิทยาลัยเชียงใหม่</li>
+              <li><b>ความสนใจ:</b> การเรียนรู้และการพัฒนาทักษะใหม่ ๆ</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>เป้าหมายของฉัน</h3>
+            <p>มุ่งมั่นพัฒนาความรู้ ความสามารถ และประสบการณ์ทั้งด้านการเรียนและทักษะดิจิทัล พร้อมเปิดรับโอกาสใหม่ ๆ เพื่อเติบโตและนำความรู้ไปใช้ให้เกิดประโยชน์</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="container">
+        <div class="section-title"><span class="tag">MY WORKS</span><h2>ผลงานของฉัน</h2><p>ตัวอย่างพื้นที่สำหรับรวบรวมผลงานและโปรเจกต์</p></div>
+        <div class="cards">
+          <article class="card"><div class="icon">📚</div><h3>ผลงานด้านการเรียน</h3><p>เพิ่มรายงาน โครงงาน หรือผลงานจากรายวิชาที่ต้องการนำเสนอ</p><span class="pill">Academic</span></article>
+          <article class="card"><div class="icon">💻</div><h3>ผลงานด้านเทคโนโลยี</h3><p>เพิ่มเว็บไซต์ งานเขียนโปรแกรม หรือทักษะดิจิทัลที่ได้เรียนรู้</p><span class="pill">Technology</span></article>
+          <article class="card"><div class="icon">🌟</div><h3>ผลงานอื่น ๆ</h3><p>เพิ่มเกียรติบัตร รางวัล หรือผลงานที่ภาคภูมิใจ</p><span class="pill">Achievement</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-title"><span class="tag">ACTIVITIES</span><h2>กิจกรรมและประสบการณ์</h2><p>บันทึกกิจกรรมที่ได้เข้าร่วมและสิ่งที่ได้รับ</p></div>
+        <div class="panel">
+          <div class="activity"><div class="icon">🎓</div><div><h3>กิจกรรมทางการศึกษา</h3><p>เพิ่มชื่อกิจกรรม วันที่ และรายละเอียดประสบการณ์ที่ได้รับ</p></div></div>
+          <div class="activity"><div class="icon">🤝</div><div><h3>กิจกรรมจิตอาสาและสังคม</h3><p>เพิ่มรายละเอียดการเข้าร่วมกิจกรรมและประโยชน์ที่เกิดขึ้น</p></div></div>
+          <div class="activity"><div class="icon">🧪</div><div><h3>กิจกรรมและการเรียนรู้ด้านเภสัชศาสตร์</h3><p>เพิ่มประสบการณ์การเรียนรู้ การฝึกปฏิบัติ หรือกิจกรรมที่เกี่ยวข้อง</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <h2>ขอบคุณที่เข้าชมเว็บไซต์ 💜</h2>
+          <p>แฟ้มสะสมผลงานออนไลน์ของ น.ส.ศุภมาศ กองทอง</p>
+          <a class="btn" href="#home">กลับสู่หน้าแรก ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> ศุภมาศ กองทอง | E-Portfolio</footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('show'));
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
